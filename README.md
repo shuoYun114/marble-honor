@@ -40,25 +40,31 @@ You **cannot** build a flashable/bootable DSU package directly from this reposit
 | Display & UI | Icon corners & lockscreen PIN | Unified desktop icon rounding and removed white boxes on PIN keypad | Live-verified (`r45`+) |
 | Biometrics | Side fingerprint | Capacitive side fingerprint unlock (screen-off & screen-on) | Live-verified (`r45`+) |
 | Biometrics | Face unlock | 27-entry bridge, minimal `hal_face_default_tmpfs` SELinux rules, lockscreen native auth & cancel isolation | Live-verified (`r62` archive) |
-| Freezer & Scheduling | Tombstone / freezer guard | Separated native freezer from Honor extra freeze calls when `Binder.Pged` is disconnected (`r64`+) | Observed working (`r65`/`r66`) |
-| Freezer & Scheduling | 12 cpuset groups & thermal/cache | Aligned 12 cpuset groups to SM7475 `4+3+1`, balanced thermal default, `BitmapDeocodeCache` (`4096`) | Offline-verified (`r63`+); live comparison pending |
+| Freezer & Scheduling | Tombstone / freezer guard | Adapted from reference & self-modified (separated native freezer from Honor extra freeze when `Binder.Pged` is disconnected) | Reference-based, self-modified; observed (`r65`/`r66`) |
+| Freezer & Scheduling | 12 cpuset groups & thermal/cache | Adapted from reference & self-modified (SM7475 `4+3+1` cpusets, balanced thermal default, `BitmapDeocodeCache` `4096`) | Reference-based, self-modified; live comparison pending |
 | Freezer & Scheduling | Log storm & idle spin fixes | Removed accidental cache-hit logging in `SubscriptionManager`; stopped `HnChrService` & `HwDeviceInfoExServiceEx` idle loops | Integrated (`r63`+) |
 | Freezer & Scheduling | Idle polling reduction | Screen-off refresh exit, unplugged charge exit, 10s steady charge polling (300s sim: `150 -> 33` reads) | Screen-off exit live-verified (`r65`); charge polling offline-simulated |
-| Hardware & Input | Double-tap to wake | Lunaris `sysfs_notify` listener with bounded backoff recovery and serialized writes | Integrated (`r61`+) |
-| Hardware & Input | IR blaster (`/dev/lirc0`) | Native Bionic `IConsumerIr` AIDL service | Live-verified (`r45`+) |
-| Hardware & Input | Bluetooth audio | Fixed Bluetooth earbuds disconnecting / no audio after pairing | Live-verified (`r45`+) |
-| Hardware & Input | Fast charge & sensors | Native 55W/67W charging, 56 physical sensors & feature XMLs | Live-verified (`r45`+) |
+| Hardware & Input | Double-tap to wake | Adapted from reference & self-modified (Lunaris `sysfs_notify` listener, bounded backoff recovery, serialized writes) | Reference-based, self-modified (`r61`+) |
+| Hardware & Input | IR blaster (`/dev/lirc0`) | Adapted from reference & self-modified (native Bionic `IConsumerIr` AIDL service) | Reference-based, self-modified; live-verified (`r45`+) |
+| Hardware & Input | Bluetooth audio | Adapted from reference & self-modified (fixed earbuds disconnect / no audio after pairing) | Reference-based, self-modified; live-verified (`r45`+) |
+| Hardware & Input | Low-power touch / sensors & fast charge | Adapted from reference & self-modified (55W/67W charging, low-power touch & 56 physical sensors) | Reference-based, self-modified; live-verified (`r45`+) |
 | Stability & Security | SELinux Enforcing | Runs in Enforcing mode; `0` new static conflicts across `r61`–`r66` | Verified |
 | Stability & Security | SecurityServer / QTEE 52.5s ANR | 9 ARM64 instruction patches cutting `OpenKmSession` synchronous retry chain | Integrated (`r61`+) |
-| Stability & Security | `com.android.se` & TSM isolation | Fixed cross-user broadcast crash; pinned Xiaomi TSM in isolated UID | Live-verified (`r65` 0 crashes; `r66` isolation logged) |
+| Stability & Security | `com.android.se` & TSM isolation | **Author-fixed**: cross-user broadcast crash fix & pinned Xiaomi TSM isolated UID | Author-fixed; live-verified (`r65` 0 crashes; `r66` isolation logged) |
 | Stability & Security | Device name offline fallback | Local validation fallback when network/rule service fails | Live-verified (`r62` archive) |
+| Apps & Tooling | Xiaomi Wallet (card cloud sync & Error 13) | **Author-fixed**: Xiaomi Wallet, card cloud sync, Error 13, SE & TSM isolation fixes | Author-fixed (excl. Issue #2 power shortcut) |
+| Apps & Tooling | Honor Connect & Honor Share | **Author-fixed**: Honor Connect & Honor Share integration/fixes | Author-fixed |
 | Apps & Tooling | YOYO Assistant | Migrated generic `VoiceEngine` / `VisionEngine` packages | Live-verified (`r45`+) |
 | Apps & Tooling | About Phone customization | Shows Snapdragon 7+ Gen 2, removes fake chip labels, tracks release tag | Live-verified (`r45`–`r66`) |
-| Apps & Tooling | 16 Honor stock tool entries | Settings entries for floating dock, multi-window, Magic Portal, screen recorder, Share, Game Space, IR, Translate, Mirror, Notes, Honor Connect, KB/Mouse Share, Screen Share, Wireless Projection/Display | Offline-verified components/permissions; hardware pending |
-| Apps & Tooling | Generic third-party Xposed loading | Pre-specialization `scopes.json` read, multi-APK/native `PathClassLoader`, Xposed API 82/93 helpers, searchable scope UI, LSPosed yield, wildcard block | Offline-verified (`r66`); live test pending |
+| Apps & Tooling | 16 Honor stock tool entries | **Author-fixed**: Settings entries for floating dock, multi-window, Magic Portal, screen recorder, Share, Game Space, IR, Translate, Mirror, Notes, Honor Connect, KB/Mouse Share, Screen Share, Wireless Projection/Display | Author-fixed; hardware check as noted |
+| Apps & Tooling | Generic third-party Xposed loading | **Author-fixed**: pre-specialization `scopes.json` read, multi-APK/native `PathClassLoader`, Xposed API 82/93 helpers, searchable scope UI, LSPosed yield, wildcard block | Offline-verified (`r66`); live test pending |
 | Apps & Tooling | Gallery compatibility | Fixes MIUIX `mFactory2` crash and adds secondary editor process hook | Offline-verified; live save/return pending |
 | Apps & Tooling | Dual-SIM data restore script | Recovers unset `multi_sim_data_call` using active slot's real `subId` | Worked on `r65`; **regressed on `r66` (Issue #1)** |
 | Apps & Tooling | Version & host checks | Release identifier rejecting mixed artifacts; non-root ADB vendor handling | Verified |
+
+> **Attribution note**:
+> - **Independent / author-fixed**: Xiaomi Wallet (card cloud sync, Error 13, `com.android.se` crash fix & TSM isolation), Ecosystem & Tools, Honor Connect, Honor Share.
+> - **Adapted from reference & self-modified**: Bluetooth earbuds, physical IR blaster, double-tap to wake, low-power touch/sensors, and tombstone/freezer & scheduling.
 
 ## Known Open Bugs & Unverified Items
 
@@ -67,9 +73,6 @@ You **cannot** build a flashable/bootable DSU package directly from this reposit
 | Mobile data unavailable after boot (`r66`) | **Broken ([#1](https://github.com/shuoYun114/marble-honor/issues/1))** | Both SIMs `LOADED`, yet `defaultDataSubId=-1`, `multi_sim_data_call=null`, no `MarbleData` logs |
 | Double-click power opens flashlight (`r66`) | **Broken ([#2](https://github.com/shuoYun114/marble-honor/issues/2))** | Still logs `doubleClickPowerBtn, flashlight` despite `syhx_tsm_power_shortcut=1` |
 | Honor Security Service — Find Device | **Broken ([#3](https://github.com/shuoYun114/marble-honor/issues/3))** | Find Device feature under Honor Security Service is not working |
-| Xiaomi Wallet cards / cloud sync / Error 13 | **Broken / Unverified** | Prior live check hit `eSE` basic channel authorization denial (Error 13) |
-| Honor Connect (incl. KB/Mouse & Screen Share) | **Untested** | Entries integrated in Settings; actual connection and hardware interop not yet tested |
-| Honor Share | **Untested** | Missing live failure log capture |
 | Gallery edit / save / return | **Pending live test** | 3 portrait bokeh vendor libs are not bundled in APK; live save/return untested |
 | Generic third-party Xposed module loading | **Pending live test** | `/data/system/marblehook` not present during `r66` capture; awaiting live module test |
 | Second-screen hang / real battery & thermal comparison | **Pending live test** | Offline checks only; no live power/thermal benchmark comparison yet |

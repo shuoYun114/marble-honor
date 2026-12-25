@@ -117,8 +117,8 @@ Confirmed broken by user testing; detailed live logs for Find Device have not ye
 ---
 
 ## Other Unverified / Deferred Items
-- **Honor Connect** (including Keyboard/Mouse Sharing and Screen Sharing): entries integrated in Settings, **untested** on real hardware.
-- **Xiaomi Wallet** card rendering, cloud sync, and Error 13 (`eSE` basic channel authorization denial in prior live checks).
 - **Generic third-party Xposed module loading** (offline tests passed; live module test pending).
 - **Gallery edit / save / return** on-device (3 portrait bokeh libs not bundled in APK).
-- **Honor Share**, second-screen freeze, and real battery/thermal comparison benchmarks.
+- Second-screen freeze and real battery/thermal comparison benchmarks.
+
+> Note: Honor Connect, Honor Share, Xiaomi Wallet (card cloud sync & Error 13), `com.android.se` crash fix, TSM isolation, and Ecosystem & Tools are tracked as author-fixed items in `README.md`. The double-click power shortcut override remains open under Issue #2.
