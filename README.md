@@ -4,25 +4,75 @@ MagicOS 11 (Android 17) DSU porting scripts, compatibility hooks, and offline ve
 
 > **Current status (`r66-marble`)**: This repository contains source code, scripts, tests, changelog, and sanitized bug reports. Proprietary firmware images, vendor blobs, compiled APKs/DEX/SO artifacts, signing keys, and device logs are **not** included.
 
+## Base ROM & Build Requirements
+
+You **cannot** build a flashable/bootable DSU package directly from this repository alone. It provides the porting scripts, compatibility hooks, and offline verification tools; you must supply your own base ROM and toolchain:
+
+- **Tested base ROM image**: Honor MagicOS 11 **`AAK-LGRP1-CHN 11.0.0.117(SP3)`** (Android 17) — five baseline partition images (`system`, `system_ext`, `product`, `vendor`, `odm`).
+- **Host environment (DSU)**: Lunaris kernel `5.10.276` (standard DSU inherits the host kernel).
+- **Build toolchain**: Android SDK (`android-35`), `xposed-api-82.jar`, NDK (note: some local scripts still contain workstation-specific SDK paths that need adjusting).
+- **Signing key**: Your own keystore for self-built settings/hook APKs and RRO overlays.
+
+## Related 6.6 Kernel Repository (Maintained Separately)
+
+- **[shuoYun114/Marble-6.6-Porting (`honor-r6` branch)](https://github.com/shuoYun114/Marble-6.6-Porting/tree/honor-r6)** — Linux `6.6.165-4k-marble-r1` kernel porting branch for Honor (forked from [`AMD178B/Marble-6.6-Porting`](https://github.com/AMD178B/Marble-6.6-Porting)).
+- Kept in a separate repository to preserve clean upstream sync, independent GitHub Actions builds, and clear GPL-2.0 licensing boundaries.
+- **Warning**: The `honor-r6` 6.6 kernel branch is **untested on real hardware**. Standard DSU boots on the host `5.10` kernel and does not run the `6.6` kernel.
+
 ## Quick Links
 
 - [CHANGELOG.md](CHANGELOG.md) — Release history (`r63-data276` → `r66-marble`)
-- [KNOWN_ISSUES.md](KNOWN_ISSUES.md) — Active bugs observed on live `r66-marble` hardware
+- [KNOWN_ISSUES.md](KNOWN_ISSUES.md) — Active bugs and pending live checks
+- [GitHub Issues](https://github.com/shuoYun114/marble-honor/issues) — Tracked open bugs (`#1`, `#2`, `#3`)
 - [docs/R66_DSU.md](docs/R66_DSU.md) — `r66-marble` build notes & offline verification summary
 - [docs/R65_DSU.md](docs/R65_DSU.md) — `r65-marble` historical notes
 - [docs/R64_DSU.md](docs/R64_DSU.md) — `r64-marble` historical notes
 
-## What Works vs. Known Open Bugs (`r66-marble`)
+## Implemented / Fixed Overview (`r45` → `r66`)
 
-| Area | Status |
-|---|---|
-| Physical 120Hz refresh rate (`SurfaceFlinger` transaction `1035`) | **Live-verified** on `r66` (`activeDisplayMode={id=1, 120.00 Hz}`) |
-| Screen-off refresh exit & 10s charge-status polling | Offline-verified; screen-off exit live-observed on `r65` |
-| Generic third-party Xposed module loading (`libmarblehook.so` + `marblehook-core.dex` + `MarbleHookSettings`) | Offline-verified; live module test pending |
-| `com.android.se` cross-user broadcast fix | Live-verified (`0` crashes on `r65`) |
-| Dual-SIM default data restore after boot | **Open Bug (#1)** — `multi_sim_data_call=null`, `defaultDataSubId=-1` on live `r66` |
-| Double-click power shortcut to Xiaomi Wallet | **Open Bug (#2)** — still opens flashlight on live `r66` despite `syhx_tsm_power_shortcut=1` |
-| Wallet cloud sync, Gallery save/return, Honor Share, 16 Honor tool entries | Pending full live hardware validation |
+| Category | Item | Summary | Status |
+|---|---|---|---|
+| Display & UI | Display scaling / ratio | Native `459 DPI` (`376 dp`), eliminating double scaling across SystemUI and camera | Live-verified (`r45`+) |
+| Display & UI | Physical 120Hz refresh rate | Restored `SurfaceFlinger` transaction `1035` (`r66`) with screen-off exit and event triggers | Live-verified (`r66`: `120.00 Hz`) |
+| Display & UI | Liquid Glass rendering | Fixed `libhwui` null dereference and cross-window `RGBA_8888` buffer mapping (`r61`/`r62`) | Live-verified (`r62` archive) |
+| Display & UI | Capsule / Dynamic Island position | Portrait overlay (`MarblePanelPositionR60`) shifting pill and icons to align with center punch-hole | Integrated (`r60`+) |
+| Display & UI | Auto-brightness curve | Removed `0.475` cap, aligned 7 curves to `70000 lux`, lifted dark-room low-lux floor | Integrated (`r61`+) |
+| Display & UI | Icon corners & lockscreen PIN | Unified desktop icon rounding and removed white boxes on PIN keypad | Live-verified (`r45`+) |
+| Biometrics | Side fingerprint | Capacitive side fingerprint unlock (screen-off & screen-on) | Live-verified (`r45`+) |
+| Biometrics | Face unlock | 27-entry bridge, minimal `hal_face_default_tmpfs` SELinux rules, lockscreen native auth & cancel isolation | Live-verified (`r62` archive) |
+| Freezer & Scheduling | Tombstone / freezer guard | Separated native freezer from Honor extra freeze calls when `Binder.Pged` is disconnected (`r64`+) | Observed working (`r65`/`r66`) |
+| Freezer & Scheduling | 12 cpuset groups & thermal/cache | Aligned 12 cpuset groups to SM7475 `4+3+1`, balanced thermal default, `BitmapDeocodeCache` (`4096`) | Offline-verified (`r63`+); live comparison pending |
+| Freezer & Scheduling | Log storm & idle spin fixes | Removed accidental cache-hit logging in `SubscriptionManager`; stopped `HnChrService` & `HwDeviceInfoExServiceEx` idle loops | Integrated (`r63`+) |
+| Freezer & Scheduling | Idle polling reduction | Screen-off refresh exit, unplugged charge exit, 10s steady charge polling (300s sim: `150 -> 33` reads) | Screen-off exit live-verified (`r65`); charge polling offline-simulated |
+| Hardware & Input | Double-tap to wake | Lunaris `sysfs_notify` listener with bounded backoff recovery and serialized writes | Integrated (`r61`+) |
+| Hardware & Input | IR blaster (`/dev/lirc0`) | Native Bionic `IConsumerIr` AIDL service | Live-verified (`r45`+) |
+| Hardware & Input | Bluetooth audio | Fixed Bluetooth earbuds disconnecting / no audio after pairing | Live-verified (`r45`+) |
+| Hardware & Input | Fast charge & sensors | Native 55W/67W charging, 56 physical sensors & feature XMLs | Live-verified (`r45`+) |
+| Stability & Security | SELinux Enforcing | Runs in Enforcing mode; `0` new static conflicts across `r61`–`r66` | Verified |
+| Stability & Security | SecurityServer / QTEE 52.5s ANR | 9 ARM64 instruction patches cutting `OpenKmSession` synchronous retry chain | Integrated (`r61`+) |
+| Stability & Security | `com.android.se` & TSM isolation | Fixed cross-user broadcast crash; pinned Xiaomi TSM in isolated UID | Live-verified (`r65` 0 crashes; `r66` isolation logged) |
+| Stability & Security | Device name offline fallback | Local validation fallback when network/rule service fails | Live-verified (`r62` archive) |
+| Apps & Tooling | YOYO Assistant | Migrated generic `VoiceEngine` / `VisionEngine` packages | Live-verified (`r45`+) |
+| Apps & Tooling | About Phone customization | Shows Snapdragon 7+ Gen 2, removes fake chip labels, tracks release tag | Live-verified (`r45`–`r66`) |
+| Apps & Tooling | 16 Honor stock tool entries | Settings entries for floating dock, multi-window, Magic Portal, screen recorder, Share, Game Space, IR, Translate, Mirror, Notes, Honor Connect, KB/Mouse Share, Screen Share, Wireless Projection/Display | Offline-verified components/permissions; hardware pending |
+| Apps & Tooling | Generic third-party Xposed loading | Pre-specialization `scopes.json` read, multi-APK/native `PathClassLoader`, Xposed API 82/93 helpers, searchable scope UI, LSPosed yield, wildcard block | Offline-verified (`r66`); live test pending |
+| Apps & Tooling | Gallery compatibility | Fixes MIUIX `mFactory2` crash and adds secondary editor process hook | Offline-verified; live save/return pending |
+| Apps & Tooling | Dual-SIM data restore script | Recovers unset `multi_sim_data_call` using active slot's real `subId` | Worked on `r65`; **regressed on `r66` (Issue #1)** |
+| Apps & Tooling | Version & host checks | Release identifier rejecting mixed artifacts; non-root ADB vendor handling | Verified |
+
+## Known Open Bugs & Unverified Items
+
+| Item | Status | Notes |
+|---|---|---|
+| Mobile data unavailable after boot (`r66`) | **Broken ([#1](https://github.com/shuoYun114/marble-honor/issues/1))** | Both SIMs `LOADED`, yet `defaultDataSubId=-1`, `multi_sim_data_call=null`, no `MarbleData` logs |
+| Double-click power opens flashlight (`r66`) | **Broken ([#2](https://github.com/shuoYun114/marble-honor/issues/2))** | Still logs `doubleClickPowerBtn, flashlight` despite `syhx_tsm_power_shortcut=1` |
+| Honor Security Service — Find Device | **Broken ([#3](https://github.com/shuoYun114/marble-honor/issues/3))** | Find Device feature under Honor Security Service is not working |
+| Xiaomi Wallet cards / cloud sync / Error 13 | **Broken / Unverified** | Prior live check hit `eSE` basic channel authorization denial (Error 13) |
+| Honor Connect (incl. KB/Mouse & Screen Share) | **Untested** | Entries integrated in Settings; actual connection and hardware interop not yet tested |
+| Honor Share | **Untested** | Missing live failure log capture |
+| Gallery edit / save / return | **Pending live test** | 3 portrait bokeh vendor libs are not bundled in APK; live save/return untested |
+| Generic third-party Xposed module loading | **Pending live test** | `/data/system/marblehook` not present during `r66` capture; awaiting live module test |
+| Second-screen hang / real battery & thermal comparison | **Pending live test** | Offline checks only; no live power/thermal benchmark comparison yet |
 
 ## Repository Layout
 
@@ -30,6 +80,11 @@ MagicOS 11 (Android 17) DSU porting scripts, compatibility hooks, and offline ve
 - `marble-r65/`, `marble-r64/`, `marble-hook-r63/`, `marble-repair276/` — Earlier/baseline source components.
 - `marble_*.py`, `build_marble_*.py`, `test_marble_*.py` — Image patch builders, version/SELinux/OMAPI verification tools, and offline regression suites.
 - `CHANGELOG.md`, `KNOWN_ISSUES.md`, `docs/` — Release notes and sanitized bug reports.
+
+## Credits
+
+- **[LazyBonesLZY](https://github.com/LazyBonesLZY)** — Special thanks for reference work and contributions on `marble` kernel/porting.
+- **[AMD178B/Marble-6.6-Porting](https://github.com/AMD178B/Marble-6.6-Porting)** — Upstream base for the companion `6.6` kernel repository.
 
 ## Security & Privacy Notice
 

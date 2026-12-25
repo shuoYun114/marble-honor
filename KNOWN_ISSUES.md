@@ -103,8 +103,22 @@ When `global:syhx_tsm_power_shortcut=1` and the pinned `MITSMClient.apk` passes 
 
 ---
 
+## Issue 3: [Bug] Honor Security Service "Find Device" is not working
+
+### Labels
+`bug`, `security`
+
+### Summary
+The "Find Device" feature under Honor Security Service is currently broken / non-functional on this port.
+
+### Status
+Confirmed broken by user testing; detailed live logs for Find Device have not yet been captured.
+
+---
+
 ## Other Unverified / Deferred Items
-- Generic third-party Xposed module loading (offline tests passed; live module test pending).
-- Xiaomi Wallet card rendering and cloud sync.
-- Gallery edit / save / return on-device.
-- Honor Share, second-screen freeze, and full hardware validation of all 16 Honor tool entries.
+- **Honor Connect** (including Keyboard/Mouse Sharing and Screen Sharing): entries integrated in Settings, **untested** on real hardware.
+- **Xiaomi Wallet** card rendering, cloud sync, and Error 13 (`eSE` basic channel authorization denial in prior live checks).
+- **Generic third-party Xposed module loading** (offline tests passed; live module test pending).
+- **Gallery edit / save / return** on-device (3 portrait bokeh libs not bundled in APK).
+- **Honor Share**, second-screen freeze, and real battery/thermal comparison benchmarks.
