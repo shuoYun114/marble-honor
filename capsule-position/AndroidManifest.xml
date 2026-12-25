@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.marble.port.systemui.position">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36" />
+    <overlay android:targetPackage="com.android.systemui" android:isStatic="true" android:priority="570" />
+    <application android:hasCode="false" />
+</manifest>

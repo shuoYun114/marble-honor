@@ -1,0 +1,3 @@
+<overlay>
+    <item target="string/config_icon_mask" value="@string/config_icon_mask" />
+</overlay>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Author: 烁云辉霞 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="cn.syhx.walletcompat" android:versionCode="3" android:versionName="1.0.3">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+    <queries><package android:name="com.miui.tsmclient" /></queries>
+    <application android:label="小米钱包兼容 · 烁云辉霞" android:allowBackup="false">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+        <meta-data android:name="xposeddescription" android:value="作者：烁云辉霞。整合账号、智能卡、宿主接口与电源键兼容。" />
+        <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
+        <activity android:name="cn.syhx.tsmcompat.ConsentActivity" android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight" android:excludeFromRecents="true" />
+    </application>
+</manifest>

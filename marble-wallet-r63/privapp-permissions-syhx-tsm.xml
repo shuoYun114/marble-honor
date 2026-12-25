@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Author: 烁云辉霞. Host equivalents for the pinned original smart-card component. -->
+<permissions>
+    <privapp-permissions package="com.miui.tsmclient">
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+        <permission name="android.permission.NFC_TRANSACTION_EVENT" />
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+        <deny-permission name="android.permission.UWB_PRIVILEGED" />
+        <deny-permission name="android.permission.RESET_FINGERPRINT_LOCKOUT" />
+        <deny-permission name="android.permission.CLEAR_APP_CACHE" />
+        <deny-permission name="android.permission.USE_BIOMETRIC_INTERNAL" />
+        <deny-permission name="android.permission.REAL_GET_TASKS" />
+    </privapp-permissions>
+</permissions>

@@ -5,6 +5,7 @@ build/
 *.apk
 *.dex
 *.so
+*.jar
 *.img
 *.zip
 *.sha256
@@ -12,6 +13,16 @@ build/
 *.keystore
 *.pk8
 *.pem
+*.key
+*.ogg
+*.png
+*.jpg
+*.webp
+*.fsv_meta
+*.vdex
+*.odex
+*.art
+*.oat
 .r63-evidence/
 .r64-evidence/
 linux-dsu/

@@ -1,0 +1,10 @@
+<permissions>
+    <!-- Only the editor's signatureOrSystem provider is needed. -->
+    <privapp-permissions package="com.miui.gallery">
+        <permission name="com.miui.mediaeditor.api.PROVIDER"/>
+        <deny-permission name="android.permission.INTERACT_ACROSS_USERS"/>
+        <deny-permission name="android.permission.WRITE_MEDIA_STORAGE"/>
+        <deny-permission name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND"/>
+        <deny-permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    </privapp-permissions>
+</permissions>

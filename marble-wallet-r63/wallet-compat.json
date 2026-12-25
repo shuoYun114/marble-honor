@@ -1,0 +1,15 @@
+{
+  "id": "wallet-compat",
+  "enabled": true,
+  "dex": "/system/framework/marblehook/wallet-compat.apk",
+  "entries": [
+    "cn.syhx.accountcompat.FrameworkEntry",
+    "cn.syhx.tsmcompat.IsolationEntry"
+  ],
+  "scopes": [
+    "android",
+    "com.xiaomi.account",
+    "com.miui.tsmclient",
+    "com.android.se"
+  ]
+}

@@ -74,12 +74,27 @@ You **cannot** build a flashable/bootable DSU package directly from this reposit
 | Generic third-party Xposed module loading | **Pending live test** | `/data/system/marblehook` not present during `r66` capture; awaiting live module test |
 | Second-screen hang / real battery & thermal comparison | **Pending live test** | Offline checks only; no live power/thermal benchmark comparison yet |
 
-## Repository Layout
+## Repository Layout (741 Source / Script / Test Files)
 
-- `marble-r66/` — Native hook (`libmarblehook.so` C++), Xposed compatibility runtime (`marblehook-core.dex` Java), `system_server` built-in sync entry, settings app UI, and `PowerShortcutCompat`.
-- `marble-r65/`, `marble-r64/`, `marble-hook-r63/`, `marble-repair276/` — Earlier/baseline source components.
-- `marble_*.py`, `build_marble_*.py`, `test_marble_*.py` — Image patch builders, version/SELinux/OMAPI verification tools, and offline regression suites.
-- `CHANGELOG.md`, `KNOWN_ISSUES.md`, `docs/` — Release notes and sanitized bug reports.
+All self-authored porting, patching, overlay, hook, verification, and regression scripts (`r1` → `r66`) are included as pure source text — **no compiled binaries, APKs, DEX, SO, JAR, media, signing keys, or stock system package files are included**.
+
+| Area | Key Scripts & Source Directories Included |
+|---|---|
+| Base ROM extraction, super/DSU & SELinux bridge | `extract_ota.py`, `extract_xms_super.py`, `prepare_system.sh`, `prepare_vndk.sh`, `prepare_slim.py`, `prepare_policy_bridge.py`, `assemble_super.py`, `build_dsu.py`, `build_dsu_r*.sh`, `build_marble_*.py`, `probe_android_secilc.sh`, `verify_*.{py,sh}` |
+| Display scaling / DPI & icons | `stage_r38_density.py`, `stage_r38_display_product.py`, `icon-mask-r38/` |
+| Physical 120Hz / refresh rate & charge sync | `marble_refresh_sync.sh`, `marble_refresh_policy.py`, `marble_refresh_reply.py`, `marble_refresh_verify.py`, `marble_charge_reply.py`, `marble_sync*.py`, `stage_r29_refresh_startup.py`, `stage_r32_refresh_replay.py`, `stage_r33_agp_default.py`, `stage_r36_agp_game_fps.py`, `stage_r37_agp_smooth_switch.py`, `marble_r64.py`, `marble_r65.py`, `marble_r66.py` |
+| Liquid Glass & HWUI rendering | `marble_glass.py`, `marble_hwui_r61.py`, `marble_hwui_r62.py`, `build_marble_glass.py` |
+| Capsule / Dynamic Island position | `marble_capsule.py`, `capsule-position/` (`dimens.xml`, `AndroidManifest.xml`, `build_trial.py`) |
+| Auto-brightness curve & slider ownership | `marble_brightness_r61.py`, `marble_brightness_owner.py`, `marble_light_queue.py`, `r46_brightness.py`, `brightness-owner/` |
+| Lockscreen PIN, UI overlays & About Phone | `build_about_overlay.py`, `build_r46_overlays.py`, `build_r50_about.py`, `marble_about_r62.py`–`marble_about_r66.py`, `about-r63/`, `guide-r47/` |
+| Biometrics (side fingerprint & face unlock) | `marble_face.py`, `marble_face_patch.py`, `marble_face_r61.py`, `marble_face_session_r61.py`, `marble_vendor_r61.py`, `face-port/`, `face-port-r61/`, `face-session-r61/` |
+| Double-tap to wake | `marble_touch*.py`, `r46_doubletap.py`, `r47_doubletap.py`, `r49_doubletap.py`, `doubletap-r46/`–`doubletap-r49/`, `touch-guard/`, `touch-pending/`, `touch-r61/`, `touch-recovery/`, `touch-serial/`, `touch-wake/` |
+| Freezer, scheduling, thermal & power | `marble_sched_r63.py`, `marble_freezer_*.py`, `r46_freezer.py`, `r46_power.py`, `r46_profile.py`, `freezer-recovery/`, `freezer-serial/`, `freezer-transition/`, `stage_r22_cpuset.py`, `stage_r23_iaware.py`, `stage_r31_cpuset_boost.py`, `stage_r35_dex2oat.py`, `marble_fan.py`, `marble_idle*.py`, `marble_perf276.py`, `vip-r47/` |
+| QTEE / SecurityServer ANR & `com.android.se` | `marble_qtee_r61.py`, `marble_se276.py`, `marble_services_r61.py`, `marble_framework_r62.py`, `check_marble_se_api.py` |
+| Telephony, dual-SIM & IMS | `marble_data276.py`, `marble_ims_*.py`, `marble_radio_*.py`, `marble_card_lifecycle.py`, `marble_carrier_reload.py`, `marble_telephony_recovery.py`, `r47_sim.py`, `r49_sim_retry.py`, `card-lifecycle/`, `carrier-reload/` |
+| Hook runtime, Settings UI, Gallery & Wallet compat | `marble-hook-r63/`, `marble-modules-r63/`, `marble-share-r63/`, `marble-wallet-r63/`, `marble-repair276/`, `marble-r64/`, `marble-r65/`, `marble-r66/` (pure sources only) |
+| Honor tools / region / debloat / checks | `marble_debloat_r63.py`, `marble_region_r63.py`, `marble_honor276.py`, `marble_avatar*.py`, `avatar-*/`, `inspect_*.py`, `check_marble_276.py`, `preflight_*.py`, `test_*.py` |
+| Docs | `CHANGELOG.md`, `KNOWN_ISSUES.md`, `docs/R64_DSU.md`, `docs/R65_DSU.md`, `docs/R66_DSU.md` |
 
 ## Credits
 

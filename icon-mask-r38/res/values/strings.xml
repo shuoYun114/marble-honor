@@ -1,0 +1,3 @@
+<resources>
+    <string name="config_icon_mask" translatable="false">M20,0H80A20,20 0,0 1,100,20V80A20,20 0,0 1,80,100H20A20,20 0,0 1,0,80V20A20,20 0,0 1,20,0Z</string>
+</resources>

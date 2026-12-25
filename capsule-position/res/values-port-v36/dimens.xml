@@ -1,0 +1,8 @@
+<resources>
+    <!-- r59-connect 1080×2400 @459 dpi。图标上下间距从 37/14 调到 28/23，
+         与底对齐的胶囊一起上移 9px，保留 43px 内容高度和 71px 胶囊高度。
+         API 37 上 port-v36 比厂商的 port 底间距更具体，横屏沿用原资源。 -->
+    <dimen name="status_bar_padding_top">28px</dimen>
+    <dimen name="status_bar_padding_bottom">23px</dimen>
+    <dimen name="capsule_parent_margin_bottom">9px</dimen>
+</resources>

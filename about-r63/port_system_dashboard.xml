@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/prv/res/com.android.settings" android:title="@*com.android.settings:string/system_and_updates_settings">
+  <com.android.settings.widget.SystemUpdatePreference android:layout="@*com.android.settings:layout/preference_update_system" android:title="@*com.android.settings:string/optimization_app_software_update_name" android:key="system_update" android:widgetLayout="@*com.android.settings:layout/preference_widget_arrow" />
+  <com.hihonor.settingslib.preference.HwPreferenceCategory android:key="system_navigation_category">
+    <com.hihonor.settingslib.preference.ArrowPreference android:title="@*com.android.settings:string/system_navigation_way" android:key="system_navigation" />
+  </com.hihonor.settingslib.preference.HwPreferenceCategory>
+  <com.hihonor.settingslib.preference.HwPreferenceCategory android:key="language_settings_categary">
+    <com.hihonor.settingslib.preference.ArrowPreference android:title="@*com.android.settings:string/language_settings" android:key="language_settings" android:fragment="com.android.settings.inputmethod.InputMethodAndLanguageSettings" />
+    <com.hihonor.settingslib.preference.ArrowPreference android:title="@*com.android.settings:string/date_and_time_settings_title" android:key="date_time_settings" android:fragment="com.android.settings.DateTimeSettings" />
+  </com.hihonor.settingslib.preference.HwPreferenceCategory>
+  <com.hihonor.settingslib.preference.HwPreferenceCategory android:key="category_data_backup_reset">
+    <com.hihonor.settingslib.preference.ArrowPreference android:key="data_transmission" />
+    <com.hihonor.settingslib.preference.ArrowPreference android:title="@*com.android.settings:string/backup_settings" android:key="backup_settings" />
+    <com.hihonor.settingslib.preference.ArrowPreference android:title="@*com.android.settings:string/important_reset_settings" android:key="reset_settings" android:fragment="com.android.settings.system.HwResetDashboardFragment" />
+  </com.hihonor.settingslib.preference.HwPreferenceCategory>
+  <com.hihonor.settingslib.preference.HwPreferenceCategory android:key="dashboard_spacer">
+    <com.hihonor.settingslib.preference.StatusArrowPreference android:title="@*com.android.settings:string/ridemode_settings_title" android:key="ridemode_settings">
+      <intent android:targetPackage="com.hihonor.ridemode" android:action="hihonor.intent.action.RIDEMODE_SETTINGS" />
+    </com.hihonor.settingslib.preference.StatusArrowPreference>
+  </com.hihonor.settingslib.preference.HwPreferenceCategory>
+  <com.hihonor.settingslib.preference.HwPreferenceCategory android:key="dashboard_spacer_develop">
+    <com.hihonor.settingslib.preference.ArrowPreference android:key="marble_hook_settings" android:title="Hook">
+      <intent android:action="android.intent.action.MAIN" android:targetPackage="cn.syhx.marblehook.settings" android:targetClass="cn.syhx.marblehook.settings.MainActivity" />
+    </com.hihonor.settingslib.preference.ArrowPreference>
+    <com.hihonor.settingslib.preference.ArrowPreference android:title="@*com.android.settings:string/hw_development_settings_title" android:key="development_settings_title" android:fragment="com.android.settings.DevelopmentSettings" settings:isPreferenceVisible="false" settings:useAdminDisabledSummary="true" />
+    <com.hihonor.settingslib.preference.StatusArrowPreference android:key="pengine_settings" settings:isPreferenceVisible="false" />
+    <com.hihonor.settingslib.preference.ArrowPreference android:key="user_experience_improve_plan" settings:isPreferenceVisible="false" />
+    <com.hihonor.settingslib.preference.ArrowPreference android:title="@*com.android.settings:string/new_regulatory_information" android:key="authentication_info" settings:isPreferenceVisible="false">
+      <intent android:targetPackage="com.android.settings" android:targetClass="com.android.settings.deviceinfo.AuthenticationInformationActivity" />
+    </com.hihonor.settingslib.preference.ArrowPreference>
+  </com.hihonor.settingslib.preference.HwPreferenceCategory>
+</PreferenceScreen>

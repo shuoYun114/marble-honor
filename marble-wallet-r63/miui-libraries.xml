@@ -1,0 +1,4 @@
+<permissions>
+    <library name="com.miui.system" file="/system_ext/app/miuisystem/miuisystem.apk" />
+    <library name="micloud-sdk" file="/system_ext/priv-app/RtMiCloudSDK/RtMiCloudSDK.apk" dependency="com.miui.system" />
+</permissions>

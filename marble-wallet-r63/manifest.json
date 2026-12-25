@@ -1,0 +1,408 @@
+{
+  "odm": {
+    "bytes": 0,
+    "files": {}
+  },
+  "system": {
+    "bytes": 263336717,
+    "files": {
+      "system/app/MINextpay/MINextpay.apk": {
+        "bytes": 14486541,
+        "sha256": "a32703114cee0fb25cca347539323d030e260fcf22ac4ea8fa972b37c295f124"
+      },
+      "system/app/MINextpay/lib/arm64/libentryexpro.so": {
+        "bytes": 177624,
+        "sha256": "bf60478c35a4cf90a4646620251682fd8d1caff2d775cfca75828556b2dafaab"
+      },
+      "system/app/MINextpay/lib/arm64/libuptsmaddonmi.so": {
+        "bytes": 776992,
+        "sha256": "9409a3c6a2eedf0a81cd3834d1c6daadfd2806f34a794d97173b0913551f6c4d"
+      },
+      "system/app/MIUIXiaomiAccount/MIUIXiaomiAccount.apk": {
+        "bytes": 19859251,
+        "sha256": "aa8e16d710097e7e513433c7ba37191d09e454b5fe26d6a3721d3c906343609e"
+      },
+      "system/app/MiPayWallet/MiPayWallet.apk": {
+        "bytes": 104463099,
+        "sha256": "4f5b8ecfb544fc6e1927c3a14692770929ece978c69f4b209a2a0307ff47ca08"
+      },
+      "system/app/MiPayWallet/lib/arm64/libBankCardRecognizer.so": {
+        "bytes": 1109048,
+        "sha256": "a41167245250e830111a81ef0a9e57696e194236c2ef389d618da29d1caff89d"
+      },
+      "system/app/MiPayWallet/lib/arm64/libCFCASipCryptor.so": {
+        "bytes": 2371640,
+        "sha256": "2f17dda7101712ef72bef639ab6f9cbba4f64388a6aef56cd14e4dfb7a1148f6"
+      },
+      "system/app/MiPayWallet/lib/arm64/libIDVMNN.so": {
+        "bytes": 2423688,
+        "sha256": "a6d065edc084da58378d2e2de58c4da0dcd339103422ebcb48d2c3c3cb3d32a4"
+      },
+      "system/app/MiPayWallet/lib/arm64/libMegviiLicenseManager-0.3.1.so": {
+        "bytes": 592256,
+        "sha256": "a98dcdac4abd68d033b072f516c604e9d9b53cf471af1ddf76b5a06114a09853"
+      },
+      "system/app/MiPayWallet/lib/arm64/libYTCommonLiveness.so": {
+        "bytes": 709344,
+        "sha256": "4493128fa784032cd37569447b780e1b19338e341b4462760d5a243a558f9c9a"
+      },
+      "system/app/MiPayWallet/lib/arm64/libYTImageRefinerPub.so": {
+        "bytes": 3411168,
+        "sha256": "7473c55fe59fb49b3be19dd20a567b78d7d170bdde84a807f72dc7498b70bd24"
+      },
+      "system/app/MiPayWallet/lib/arm64/libaliyunaf.so": {
+        "bytes": 320768,
+        "sha256": "8f4d60b080be6a6f6977cc37c95a71a78cdc3e5fb5c89008351632b3bb68624c"
+      },
+      "system/app/MiPayWallet/lib/arm64/libapp.so": {
+        "bytes": 11600800,
+        "sha256": "5beab6a3972fe4af77b3e0c1ececb9e886109bda376ca2a65662ccfe1be47d2e"
+      },
+      "system/app/MiPayWallet/lib/arm64/libc++_shared.so": {
+        "bytes": 1292896,
+        "sha256": "92ee8da641b969254cc8723f64aa115d36c8ffa87115e38bc9cb89e3eefee839"
+      },
+      "system/app/MiPayWallet/lib/arm64/libcfcaMLog.so": {
+        "bytes": 419336,
+        "sha256": "e2d5c7690ebfb2c5b96dffe743e240c0e697ae1bd5da266cb98c91ba88be2107"
+      },
+      "system/app/MiPayWallet/lib/arm64/libclientalg.so": {
+        "bytes": 3859208,
+        "sha256": "757c6570206a8a4a60505b5db71e0523ba2b553e34b46610db8f389117390e3d"
+      },
+      "system/app/MiPayWallet/lib/arm64/libdatastore_shared_counter.so": {
+        "bytes": 7112,
+        "sha256": "d3e48717c9aa147e0ab21063ba0e8e0211cabf8bf40b222640829519edbf58e1"
+      },
+      "system/app/MiPayWallet/lib/arm64/libdexvmp.so": {
+        "bytes": 492016,
+        "sha256": "8b981e868d72577703b1e632034ce35a0c709a47370086694505c5b2a222294e"
+      },
+      "system/app/MiPayWallet/lib/arm64/libeidjni.so": {
+        "bytes": 862696,
+        "sha256": "cff93e0411ae756a0b852f5d04cefe276bfa3da163e983e7866a8716be435bb9"
+      },
+      "system/app/MiPayWallet/lib/arm64/libentryexpro.so": {
+        "bytes": 181720,
+        "sha256": "4f0a54e830db6f16a50770c1d3ad9bcba8d5b461161526132355f8e83f35758f"
+      },
+      "system/app/MiPayWallet/lib/arm64/libfabricjni.so": {
+        "bytes": 1151456,
+        "sha256": "541caf9088c62fbed00c805380363dbc0c5015b28ce3ab24a1ea9e89b0b20528"
+      },
+      "system/app/MiPayWallet/lib/arm64/libfacedevice.so": {
+        "bytes": 2689648,
+        "sha256": "0039f0771daa6ff32c28e17a640f195b4245ece00edd82bdf1baf7cf8e2dc300"
+      },
+      "system/app/MiPayWallet/lib/arm64/libfb.so": {
+        "bytes": 5648,
+        "sha256": "222e9a527d9ae39d324b8a9c686bdb401f67d9f82a4ac86757d9a211e0149582"
+      },
+      "system/app/MiPayWallet/lib/arm64/libfbjni.so": {
+        "bytes": 177000,
+        "sha256": "a9e35ba55d3f956920281f519385f8a72475ee24819799cb08375fdd4cce2b22"
+      },
+      "system/app/MiPayWallet/lib/arm64/libfinIdentityUtils.so": {
+        "bytes": 945808,
+        "sha256": "c02a494543cc9731a980807742e4feb2633db446fc5f8e844bbcea5fa8813c9a"
+      },
+      "system/app/MiPayWallet/lib/arm64/libfin_doc.so": {
+        "bytes": 705480,
+        "sha256": "9b21bbbda26e47bdf2e94b4198ac506d0bf59d234acdc4171f8fa5ea76fbdf3d"
+      },
+      "system/app/MiPayWallet/lib/arm64/libflutter.so": {
+        "bytes": 10814048,
+        "sha256": "20a72488d7abf95572f98865cf1b4d17388498ffb78dca90b1f9ccc481c94c41"
+      },
+      "system/app/MiPayWallet/lib/arm64/libfolly_runtime.so": {
+        "bytes": 805248,
+        "sha256": "6d6db1f9a7e2fde860b61a3a1a5bbad52af5301b6fd4c9d9bdec86a03a9ef204"
+      },
+      "system/app/MiPayWallet/lib/arm64/libglide-webp.so": {
+        "bytes": 412080,
+        "sha256": "4c439bd8faccb62f1d257551791fbac5d3ad197d01cbdb1a2144b252b8d24af8"
+      },
+      "system/app/MiPayWallet/lib/arm64/libglog.so": {
+        "bytes": 140488,
+        "sha256": "68438779686ce1e37d4b49995cb7e0ce615d223ef5c6dcd332598af3653b0723"
+      },
+      "system/app/MiPayWallet/lib/arm64/libglog_init.so": {
+        "bytes": 34760,
+        "sha256": "72a356f4f3fe515a554ac667767c2cdf9e766b0e02283006dc64f560408d157c"
+      },
+      "system/app/MiPayWallet/lib/arm64/libidcard.so": {
+        "bytes": 2714688,
+        "sha256": "ff798d66cef6d5864a5cadcc1a15489f98a025fbd62f88c72f4a05918d664a6d"
+      },
+      "system/app/MiPayWallet/lib/arm64/libimagepipeline.so": {
+        "bytes": 8760,
+        "sha256": "1b377992e4256fa9398ec057722f84a359c7d588e570c8a41f51d930c19ece7d"
+      },
+      "system/app/MiPayWallet/lib/arm64/libjsi.so": {
+        "bytes": 106688,
+        "sha256": "996f32fb2c18e51a7ab253b14afc82d7d8c62b639d39f1946e9a7e441c981391"
+      },
+      "system/app/MiPayWallet/lib/arm64/libjsinspector.so": {
+        "bytes": 46752,
+        "sha256": "58acce5d5b1f1e71f52125274cc2cc85417034eff1e5c4cf9be52ac9373f84fe"
+      },
+      "system/app/MiPayWallet/lib/arm64/libkyctoolkit.so": {
+        "bytes": 2160232,
+        "sha256": "5712560ff9db37be4cc3732938085059ea7d591375a957eccee278c42baee442"
+      },
+      "system/app/MiPayWallet/lib/arm64/liblogger.so": {
+        "bytes": 33472,
+        "sha256": "bd139132f90c5d949f33ddc8dc63fb652d4a28e700e6febe8cdbf99553d70d9a"
+      },
+      "system/app/MiPayWallet/lib/arm64/libmapbufferjni.so": {
+        "bytes": 78504,
+        "sha256": "6c6ef0d1d4d7b4cd7091ac448f1423aff3d5963c6a139830b6559844a40b2911"
+      },
+      "system/app/MiPayWallet/lib/arm64/libmegface.ocr.identify.so": {
+        "bytes": 2157432,
+        "sha256": "0d16ec86047411ab9cb3f044a88f41f1fcab86bb07bf3c983fd4a15864c1af02"
+      },
+      "system/app/MiPayWallet/lib/arm64/libmessageCryptoKit.so": {
+        "bytes": 2957040,
+        "sha256": "f24c3cee33965046e37eb9e6a85f9430528971eeacbe2ac3cc9c32b9f90f449d"
+      },
+      "system/app/MiPayWallet/lib/arm64/libmmkv.so": {
+        "bytes": 597000,
+        "sha256": "03b2eebd01184582fa0a17dd5a1d18fcc6573b4cac3ba02e289055d13bdceb3f"
+      },
+      "system/app/MiPayWallet/lib/arm64/libnative-filters.so": {
+        "bytes": 23712,
+        "sha256": "4294b57460e70a6351ce7ae2733a79c088c907dfa54673a657227ec5bb669594"
+      },
+      "system/app/MiPayWallet/lib/arm64/libnative-imagetranscoder.so": {
+        "bytes": 585376,
+        "sha256": "2aed28298a25afd52ac670cf9682398c6c7ba42a57195c01efd565e7ddfe17ca"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_codegen_rncore.so": {
+        "bytes": 649416,
+        "sha256": "9a8c1cf51ec866157ee6dadc14aaa6dc941f3292a969a4e5cc4764884bd2664c"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_config.so": {
+        "bytes": 7192,
+        "sha256": "4ffef20e90d8ca59fabc70b25ebdc543d2b2cc3bad13dcdcc255cb35e3b17a1e"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_debug.so": {
+        "bytes": 4400,
+        "sha256": "4deac4fa33ae42e7d6695bf74b5842bf4de5b2f8673d8b5507c7dba6ac4ac78c"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_nativemodule_core.so": {
+        "bytes": 222160,
+        "sha256": "48b146bc16c2323c3d9edcea31dd56160f7187b9a2b39c090eae520ce098074c"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_newarchdefaults.so": {
+        "bytes": 150584,
+        "sha256": "af615f2d2b5534d804108c3219e36d4d4a96c4d9b02126396c13a4b27cf8b1be"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_animations.so": {
+        "bytes": 161976,
+        "sha256": "6fa5321bb380d4c2a5003b2e54cbb46f529b8ddcfe1f3c639efeb4f39a9a577a"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_attributedstring.so": {
+        "bytes": 62792,
+        "sha256": "26758b737dc06b1a2940ade1582f5df09ce5fcb413bac405915893fba6737dea"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_componentregistry.so": {
+        "bytes": 68992,
+        "sha256": "4ae543706893a2f7ac1fbecebe0338a3444d3f75da658c4c247f2d8dda71614e"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_core.so": {
+        "bytes": 159936,
+        "sha256": "a3fa05ff7e355ea5bca58a5b7e747dde9d1b83f7903caf8766068353da42ddfd"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_debug.so": {
+        "bytes": 3800,
+        "sha256": "44d8c5792e2591b417bbd4fdf8d532b3a275f5f58840470b80620158235517d0"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_graphics.so": {
+        "bytes": 42296,
+        "sha256": "adaf54aef706baf3e43d631fce946a03019c831596e157b12794c8277cc3564a"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_imagemanager.so": {
+        "bytes": 44464,
+        "sha256": "ce5c43be1642be637d5921927234dbdbe0f8a70f21789fee88984d637ffc1717"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_leakchecker.so": {
+        "bytes": 52016,
+        "sha256": "c79000e703cb584f1efd8722a774c602642a5b8ebd96c94ffe2e81f183d12783"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_mapbuffer.so": {
+        "bytes": 51288,
+        "sha256": "009d7ade03fd1f7d76bd04f8bf68787abb157487fed900bd59435cc85ec84093"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_mounting.so": {
+        "bytes": 250376,
+        "sha256": "a817e3eecdb521ff75d5dd397f002619e37e7ee8722a12b229e437ddbe75342a"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_runtimescheduler.so": {
+        "bytes": 93736,
+        "sha256": "9ba343809df6f1aad91211bcc2e53ff15630e0b1b08b42ae7e604096619f626f"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_scheduler.so": {
+        "bytes": 173024,
+        "sha256": "e3003b258f4bd4ed49db7ddb5d6f4bac0c41bafb354d286307238b4758f3bbeb"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_telemetry.so": {
+        "bytes": 46296,
+        "sha256": "f5af436b03c0eff56388cb573fc5b4712c9486752536e10172399b2eec03ac24"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_templateprocessor.so": {
+        "bytes": 65744,
+        "sha256": "47437c2a0a36742a2c1ca0564532dce806eaf71f29ec41c6edc6c134bfcd9687"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_textlayoutmanager.so": {
+        "bytes": 152904,
+        "sha256": "049db516d2cc40a2cab8ad775ee2192de4b805a85241d627b39d1b66b131fbd8"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_render_uimanager.so": {
+        "bytes": 203448,
+        "sha256": "27ac2a036264c55dac37ea8cad511ad0fe2b767c2056cf1f8254dc63e49577fc"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreact_utils.so": {
+        "bytes": 8912,
+        "sha256": "af6f589f348b5a9cccd4fe3d6a734d7e00f1ec479cb97f1a74e0ef7937b86ad1"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreactnativeblob.so": {
+        "bytes": 49280,
+        "sha256": "7920f571ffc7b8ed77ec294ab9101d88525f4a63f354d41e48052eb5b8234734"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreactnativejni.so": {
+        "bytes": 915904,
+        "sha256": "058b2f3a5f366217a23b14e3de01c3c26cbf8d35bbf75d118808e04b99fedb70"
+      },
+      "system/app/MiPayWallet/lib/arm64/libreactperfloggerjni.so": {
+        "bytes": 5968,
+        "sha256": "4a376eca591fe1842df17813eec562e7f2d1d67027621cb72ac17af28701ccc5"
+      },
+      "system/app/MiPayWallet/lib/arm64/librrc_image.so": {
+        "bytes": 164760,
+        "sha256": "47a30a98e710c6272ced6a43a5e22805e6e2209f4a3efa3707e35368bbb38b60"
+      },
+      "system/app/MiPayWallet/lib/arm64/librrc_legacyviewmanagerinterop.so": {
+        "bytes": 38320,
+        "sha256": "8609d0af62b448b923e8f9681d1deba4fa5c9745801f0f81533dcd18a8c71bdb"
+      },
+      "system/app/MiPayWallet/lib/arm64/librrc_root.so": {
+        "bytes": 53920,
+        "sha256": "89e719ed5ee64377f5515748c07211fe56d210ae4765cd9fa9caabd3aeb5eb6c"
+      },
+      "system/app/MiPayWallet/lib/arm64/librrc_scrollview.so": {
+        "bytes": 148416,
+        "sha256": "facc4473dd59c48f3d4f1e6a4e00945cb58410e194ac0829b573d8d37499cfdf"
+      },
+      "system/app/MiPayWallet/lib/arm64/librrc_text.so": {
+        "bytes": 250456,
+        "sha256": "bbc791aa611710ebd885ab03aa7548d490d39291362a8d1cf6189c2324767567"
+      },
+      "system/app/MiPayWallet/lib/arm64/librrc_textinput.so": {
+        "bytes": 222056,
+        "sha256": "78bcb30e19f40b125fec4eb8c590eca4aaaff9c1cd71c04a13d271b6a22aa2de"
+      },
+      "system/app/MiPayWallet/lib/arm64/librrc_unimplementedview.so": {
+        "bytes": 89720,
+        "sha256": "a0f70ca5f8cff56e9f001d3615fa5221ca3267ee98f04c9665a3480303851432"
+      },
+      "system/app/MiPayWallet/lib/arm64/librrc_view.so": {
+        "bytes": 329776,
+        "sha256": "abb31631cf2248a8a73a3a34a7becfc3598ef3626a9bee2f8c90fa1f03aae32e"
+      },
+      "system/app/MiPayWallet/lib/arm64/libruntimeexecutor.so": {
+        "bytes": 4096,
+        "sha256": "d1aa9772be70bf8e84c26b32b888c2c1f15c20ddd83df0f8400543341b8dd7e6"
+      },
+      "system/app/MiPayWallet/lib/arm64/libsdk_patcher_jni.so": {
+        "bytes": 103360,
+        "sha256": "2747edc7765f5ee92ad8e8f1a6f651b2bb4862bcd5111de84185c56b1db41fda"
+      },
+      "system/app/MiPayWallet/lib/arm64/libtoyger.so": {
+        "bytes": 1339432,
+        "sha256": "ecf3394fb0eab27ce8bbc057b9416ecb13ce4dc850568cfda20c765926af0480"
+      },
+      "system/app/MiPayWallet/lib/arm64/libturbomodulejsijni.so": {
+        "bytes": 117208,
+        "sha256": "6157cf62a631d98dd9bf6d389bdce818eb3bb99c2e5ec504e210ba340f109df3"
+      },
+      "system/app/MiPayWallet/lib/arm64/libturingmfa.so": {
+        "bytes": 333192,
+        "sha256": "537edc54d6d4ab39d4e7aa6d6f5bddb8e14264d52585d0d69124fbcf61d45dc0"
+      },
+      "system/app/MiPayWallet/lib/arm64/libv8android.so": {
+        "bytes": 16273904,
+        "sha256": "0d0660b11a34df742912a2120be30bb4da7ad469c27090cdda336bae3c310eb5"
+      },
+      "system/app/MiPayWallet/lib/arm64/libweconvert.so": {
+        "bytes": 6544,
+        "sha256": "1570bca1af26d19b3982d79f784f505c6daea41e27c3691d5da2b04e3e9541b4"
+      },
+      "system/app/MiPayWallet/lib/arm64/libweyuv.so": {
+        "bytes": 308472,
+        "sha256": "f06ae7ea7271b9967df5ffa8b202aa2dd34f231bf3345f8a514e0080e5f3e278"
+      },
+      "system/app/MiPayWallet/lib/arm64/libyoga.so": {
+        "bytes": 166760,
+        "sha256": "dad0fa84be21e203e7ff72a6ee62a6d42ceaec9c783d6cc6a9b88919be676d18"
+      },
+      "system/app/MiPayWallet/lib/arm64/libyrnbridge.so": {
+        "bytes": 476888,
+        "sha256": "32335075fb8c9868cb5e4d8fe914a0e5e5adee13685289b1e89a541791b9f152"
+      },
+      "system/app/MiPayWallet/lib/arm64/libzkfv_tj.so": {
+        "bytes": 464984,
+        "sha256": "576282f2172ccb2de823978de9221460f9d88a65a3a8cc353663f3914963dfd5"
+      },
+      "system/app/WalletCompat/WalletCompat.apk": {
+        "bytes": 3138111,
+        "sha256": "1b6aeee26022c0921ad17eef5f691afaabfaa4986a1bed651275e3fc4fc43deb"
+      },
+      "system/etc/marblehook/modules.d/wallet-compat.json": {
+        "bytes": 316,
+        "sha256": "4a6f5f3107461793f400f128dd536a378f3731aa27f3733a36cef60eee9224a8"
+      },
+      "system/etc/permissions/privapp-permissions-syhx-tsm.xml": {
+        "bytes": 828,
+        "sha256": "40208c90816b13f8634360e3e8aac42604c29e1884d1a1957564386022b10c9d"
+      },
+      "system/framework/marblehook/wallet-compat.apk": {
+        "bytes": 3138111,
+        "sha256": "1b6aeee26022c0921ad17eef5f691afaabfaa4986a1bed651275e3fc4fc43deb"
+      },
+      "system/priv-app/SyhxMiuiTSM/MITSMClient.apk": {
+        "bytes": 32797044,
+        "sha256": "b54d9c4594a9b586fccbda23d88084f59e5f06e61d44946b604087991c8bb7f2"
+      },
+      "system/priv-app/SyhxMiuiTSM/lib/arm64/libentryexpro.so": {
+        "bytes": 177624,
+        "sha256": "bf60478c35a4cf90a4646620251682fd8d1caff2d775cfca75828556b2dafaab"
+      },
+      "system/priv-app/SyhxMiuiTSM/lib/arm64/libuptsmaddonmi.so": {
+        "bytes": 776992,
+        "sha256": "9409a3c6a2eedf0a81cd3834d1c6daadfd2806f34a794d97173b0913551f6c4d"
+      }
+    }
+  },
+  "system_ext": {
+    "bytes": 1314576,
+    "files": {
+      "app/miuisystem/miuisystem.apk": {
+        "bytes": 1043516,
+        "sha256": "d1097f6834b1184fb9e1a96f7c14e40e59af6fd1a593b28e3349979e2723716e"
+      },
+      "etc/permissions/miui-libraries.xml": {
+        "bytes": 239,
+        "sha256": "f24eec8043bac923b3450e516698143218d436d11b0475c8cd0c758b6362b84b"
+      },
+      "priv-app/RtMiCloudSDK/RtMiCloudSDK.apk": {
+        "bytes": 270821,
+        "sha256": "e45a698ec842bdc27bc62041141638d15ad20b599d17c43001fcc16b7d9336fd"
+      }
+    }
+  },
+  "vendor": {
+    "bytes": 0,
+    "files": {}
+  }
+}
