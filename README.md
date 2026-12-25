@@ -40,14 +40,14 @@ You **cannot** build a flashable/bootable DSU package directly from this reposit
 | Display & UI | Icon corners & lockscreen PIN | Unified desktop icon rounding and removed white boxes on PIN keypad | Live-verified (`r45`+) |
 | Biometrics | Side fingerprint | Capacitive side fingerprint unlock (screen-off & screen-on) | Live-verified (`r45`+) |
 | Biometrics | Face unlock | 27-entry bridge, minimal `hal_face_default_tmpfs` SELinux rules, lockscreen native auth & cancel isolation | Live-verified (`r62` archive) |
-| Freezer & Scheduling | Tombstone / freezer guard | Adapted from reference & self-modified (separated native freezer from Honor extra freeze when `Binder.Pged` is disconnected) | Reference-based, self-modified; observed (`r65`/`r66`) |
-| Freezer & Scheduling | 12 cpuset groups & thermal/cache | Adapted from reference & self-modified (SM7475 `4+3+1` cpusets, balanced thermal default, `BitmapDeocodeCache` `4096`) | Reference-based, self-modified; live comparison pending |
+| Freezer & Scheduling | Tombstone / freezer guard | Adapted from [LazyBonesLZY](https://github.com/LazyBonesLZY) & self-modified (separated native freezer from Honor extra freeze when `Binder.Pged` is disconnected) | Ref: LazyBonesLZY, self-modified; observed (`r65`/`r66`) |
+| Freezer & Scheduling | 12 cpuset groups & thermal/cache | Adapted from [LazyBonesLZY](https://github.com/LazyBonesLZY) & self-modified (SM7475 `4+3+1` cpusets, balanced thermal default, `BitmapDeocodeCache` `4096`) | Ref: LazyBonesLZY, self-modified; live comparison pending |
 | Freezer & Scheduling | Log storm & idle spin fixes | Removed accidental cache-hit logging in `SubscriptionManager`; stopped `HnChrService` & `HwDeviceInfoExServiceEx` idle loops | Integrated (`r63`+) |
 | Freezer & Scheduling | Idle polling reduction | Screen-off refresh exit, unplugged charge exit, 10s steady charge polling (300s sim: `150 -> 33` reads) | Screen-off exit live-verified (`r65`); charge polling offline-simulated |
-| Hardware & Input | Double-tap to wake | Adapted from reference & self-modified (Lunaris `sysfs_notify` listener, bounded backoff recovery, serialized writes) | Reference-based, self-modified (`r61`+) |
-| Hardware & Input | IR blaster (`/dev/lirc0`) | Adapted from reference & self-modified (native Bionic `IConsumerIr` AIDL service) | Reference-based, self-modified; live-verified (`r45`+) |
-| Hardware & Input | Bluetooth audio | Adapted from reference & self-modified (fixed earbuds disconnect / no audio after pairing) | Reference-based, self-modified; live-verified (`r45`+) |
-| Hardware & Input | Low-power touch / sensors & fast charge | Adapted from reference & self-modified (55W/67W charging, low-power touch & 56 physical sensors) | Reference-based, self-modified; live-verified (`r45`+) |
+| Hardware & Input | Double-tap to wake | Adapted from [LazyBonesLZY](https://github.com/LazyBonesLZY) & self-modified (Lunaris `sysfs_notify` listener, bounded backoff recovery, serialized writes) | Ref: LazyBonesLZY, self-modified (`r61`+) |
+| Hardware & Input | IR blaster (`/dev/lirc0`) | Adapted from [LazyBonesLZY](https://github.com/LazyBonesLZY) & self-modified (native Bionic `IConsumerIr` AIDL service) | Ref: LazyBonesLZY, self-modified; live-verified (`r45`+) |
+| Hardware & Input | Bluetooth audio | Adapted from [LazyBonesLZY](https://github.com/LazyBonesLZY) & self-modified (fixed earbuds disconnect / no audio after pairing) | Ref: LazyBonesLZY, self-modified; live-verified (`r45`+) |
+| Hardware & Input | Low-power touch / sensors & fast charge | Adapted from [LazyBonesLZY](https://github.com/LazyBonesLZY) & self-modified (55W/67W charging, low-power touch & 56 physical sensors) | Ref: LazyBonesLZY, self-modified; live-verified (`r45`+) |
 | Stability & Security | SELinux Enforcing | Runs in Enforcing mode; `0` new static conflicts across `r61`–`r66` | Verified |
 | Stability & Security | SecurityServer / QTEE 52.5s ANR | 9 ARM64 instruction patches cutting `OpenKmSession` synchronous retry chain | Integrated (`r61`+) |
 | Stability & Security | `com.android.se` & TSM isolation | **Author-fixed**: cross-user broadcast crash fix & pinned Xiaomi TSM isolated UID | Author-fixed; live-verified (`r65` 0 crashes; `r66` isolation logged) |
@@ -64,7 +64,7 @@ You **cannot** build a flashable/bootable DSU package directly from this reposit
 
 > **Attribution note**:
 > - **Independent / author-fixed**: Xiaomi Wallet (card cloud sync, Error 13, `com.android.se` crash fix & TSM isolation), Ecosystem & Tools, Honor Connect, Honor Share.
-> - **Adapted from reference & self-modified**: Bluetooth earbuds, physical IR blaster, double-tap to wake, low-power touch/sensors, and tombstone/freezer & scheduling.
+> - **Referenced from [LazyBonesLZY](https://github.com/LazyBonesLZY) (with author permission) & self-modified**: Bluetooth earbuds, physical IR blaster, double-tap to wake, low-power touch/sensors, and tombstone/freezer & scheduling.
 
 ## Known Open Bugs & Unverified Items
 
@@ -101,7 +101,7 @@ All active porting, patching, overlay, hook, verification, and regression script
 
 ## Credits
 
-- **[LazyBonesLZY](https://github.com/LazyBonesLZY)** — Special thanks for reference work and contributions on `marble` kernel/porting.
+- **[LazyBonesLZY](https://github.com/LazyBonesLZY)** — Used with permission as the reference source for all reference-based fixes in this repository (Bluetooth earbuds, physical IR blaster, double-tap to wake, low-power touch/sensors, tombstone/freezer & scheduling) as well as `marble` 6.6 kernel porting reference.
 - **[AMD178B/Marble-6.6-Porting](https://github.com/AMD178B/Marble-6.6-Porting)** — Upstream base for the companion `6.6` kernel repository.
 
 ## Security & Privacy Notice

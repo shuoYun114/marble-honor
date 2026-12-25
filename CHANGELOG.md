@@ -33,7 +33,7 @@ All notable changes for the MagicOS 11 DSU port on Redmi Note 12 Turbo (`marble`
 - **#1**: Mobile data unavailable after boot on `r66` (`multi_sim_data_call=null`, `defaultDataSubId=-1`, no `MarbleData` logcat output).
 - **#2**: Double-click power button still opens flashlight instead of Xiaomi Wallet despite `syhx_tsm_power_shortcut=1`.
 - **#3**: Honor Security Service "Find Device" is not working.
-- Live test still pending for generic third-party Xposed module loading, Gallery save/return, second-screen freeze, and real battery/thermal comparisons. (Honor Connect, Honor Share, Xiaomi Wallet card cloud sync / Error 13, `com.android.se` crash fix, TSM isolation, and Ecosystem & Tools are author-fixed; Bluetooth earbuds, IR blaster, double-tap to wake, low-power touch/sensors, and tombstone/scheduling are adapted from reference and self-modified.)
+- Live test still pending for generic third-party Xposed module loading, Gallery save/return, second-screen freeze, and real battery/thermal comparisons. (Honor Connect, Honor Share, Xiaomi Wallet card cloud sync / Error 13, `com.android.se` crash fix, TSM isolation, and Ecosystem & Tools are author-fixed; Bluetooth earbuds, IR blaster, double-tap to wake, low-power touch/sensors, and tombstone/scheduling are referenced from [LazyBonesLZY](https://github.com/LazyBonesLZY) with permission and self-modified.)
 
 ## r65-marble (superseded; archive removed after r66 verification)
 
