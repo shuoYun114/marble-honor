@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page_background">#FFF1F3F6</color>
+    <color name="card_background">#FFFFFFFF</color>
+    <color name="card_stroke">#14000000</color>
+    <color name="text_primary">#FF14161A</color>
+    <color name="text_secondary">#FF6B7280</color>
+    <color name="accent">#FF2F6BFF</color>
+    <color name="badge_active_bg">#1A1FAA59</color>
+    <color name="badge_active_fg">#FF15803D</color>
+    <color name="badge_inactive_bg">#1FE68A00</color>
+    <color name="badge_inactive_fg">#FFC26800</color>
+    <color name="tip_text">#FF8A6D1F</color>
+    <color name="divider">#14000000</color>
+    <color name="module_chip_bg">#FFF2F4F8</color>
+    <color name="switch_track_on">#FF2F6BFF</color>
+    <color name="switch_thumb_on">#FFFFFFFF</color>
+    <color name="switch_track_off">#556B7280</color>
+    <color name="launcher_bg">#FF14233F</color>
+</resources>

@@ -1,0 +1,1 @@
+{"id":"marble-builtin","enabled":true,"dex":"/system/framework/marblehook/marblehook-builtin.apk","entries":["cn.syhx.marblehook.builtin.BuiltinEntry"],"scopes":["android","com.hihonor.lbs","com.hihonor.android.launcher","cn.syhx.marblehook.settings","com.hihonor.systemserver","com.hihonor.android.chr"]}

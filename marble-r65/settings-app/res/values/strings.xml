@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MarbleHook 设置</string>
+    <string name="app_subtitle">r65 · 显示、模块与系统兼容</string>
+    <string name="status_title">运行状态</string>
+    <string name="status_active">此进程已加载</string>
+    <string name="status_inactive">此进程未确认</string>
+    <string name="btn_refresh">刷新状态</string>
+    <string name="btn_reset">恢复默认设置</string>
+    <string name="refresh_done">状态已刷新</string>
+    <string name="status_hint">未检测到内置模块。使用其他框架时请在对应管理器检查。</string>
+    <string name="modules_title">内置模块作用域 · 重启目标应用后生效</string>
+    <string name="modules_empty">未发现已安装模块（/system/etc/marblehook/modules.d 不可用）</string>
+    <string name="restart_tip">重启后全局生效</string>
+    <string name="instant_tip">即时生效</string>
+    <string name="unavailable_tip">当前版本不可用</string>
+    <string name="write_failed">写入失败：%1$s，已回滚开关</string>
+    <string name="reset_confirm_title">恢复默认设置</string>
+    <string name="reset_confirm_message">将恢复功能开关的默认值，保留模块作用域，确定继续吗？</string>
+    <string name="reset_done">已恢复默认设置</string>
+    <string name="reset_partial">部分开关恢复失败：%1$s</string>
+    <string name="module_enabled">已启用</string>
+    <string name="module_disabled">已停用</string>
+    <string name="module_enabled_unknown">状态未知</string>
+    <string name="module_scopes">作用域 %1$d 个</string>
+    <string name="module_bad_json">JSON 解析失败</string>
+</resources>

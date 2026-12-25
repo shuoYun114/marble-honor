@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="cn.syhx.marblehook.builtin"
+    android:versionCode="63"
+    android:versionName="r63">
+
+    <uses-sdk
+        android:minSdkVersion="30"
+        android:targetSdkVersion="35" />
+
+    <application
+        android:label="MarbleHook Builtin"
+        android:hasCode="true" />
+</manifest>
